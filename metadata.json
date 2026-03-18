@@ -1,0 +1,7 @@
+{
+  "name": "Roast Kar",
+  "description": "Upload your car pic and get roasted in a savage Indian style. No mercy for your EMI-ridden jugad!",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

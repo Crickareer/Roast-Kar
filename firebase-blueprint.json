@@ -1,0 +1,76 @@
+{
+  "entities": {
+    "Stats": {
+      "title": "Stats",
+      "description": "Global statistics for the application.",
+      "type": "object",
+      "properties": {
+        "roastCount": {
+          "type": "integer",
+          "description": "Total number of roasts performed."
+        },
+        "carStats": {
+          "type": "object",
+          "description": "Mapping of car models to their roast counts."
+        }
+      },
+      "required": ["roastCount", "carStats"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and usage statistics.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's email address."
+        },
+        "roastCount": {
+          "type": "integer",
+          "description": "Number of roasts performed by this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user was first registered."
+        },
+        "roastedCars": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of car models roasted by the user."
+        }
+      },
+      "required": ["email", "roastCount", "createdAt"]
+    },
+    "Roast": {
+      "title": "Roast",
+      "description": "A single roast instance.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "carModel": { "type": "string" },
+        "roastText": { "type": "string" },
+        "likes": { "type": "integer" },
+        "dislikes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["carModel", "roastText", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stats/global": {
+      "schema": "Stats",
+      "description": "Global application statistics."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user data."
+    },
+    "/roasts/{roastId}": {
+      "schema": "Roast",
+      "description": "History of roasts."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Roast Kar",
+  "short_name": "RoastRide",
+  "description": "Savage AI roasts for your car.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFD700",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://picsum.photos/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://picsum.photos/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://picsum.photos/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://picsum.photos/id/111/1080/1920.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Roast Screen"
+    },
+    {
+      "src": "https://picsum.photos/id/111/1920/1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Leaderboard"
+    }
+  ]
+}

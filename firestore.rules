@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: stats
+    // Document ID: global
+    // Fields:
+    //   - roastCount: number (required) - Total number of roasts
+    //   - carStats: map (required) - Car model counts
+    //
+    // Collection: users
+    // Document ID: userId (Firebase Auth UID)
+    // Fields:
+    //   - email: string (required) - User's email
+    //   - roastCount: number (required) - User's roast count
+    //   - createdAt: timestamp (required) - Registration date
+    //
+    // ===============================================================
+
+    // Collection: roasts
+    // Document ID: auto-generated
+    // Fields:
+    //   - userId: string (optional) - UID of the user
+    //   - userEmail: string (optional) - Email of the user
+    //   - carModel: string (required) - Model of the car
+    //   - roastText: string (required) - The generated roast
+    //   - likes: number (optional) - Like count
+    //   - dislikes: number (optional) - Dislike count
+    //   - createdAt: timestamp (required) - Creation date
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidStatsUpdate() {
+      let affectedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return affectedKeys.hasOnly(['roastCount', 'carStats']) || affectedKeys.hasOnly(['roastCount']);
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['email', 'roastCount']) &&
+             data.email is string &&
+             data.roastCount is number &&
+             (!('purchasedRoasts' in data) || data.purchasedRoasts is number);
+    }
+
+    function isValidRoast(data) {
+      return data.keys().hasAll(['carModel', 'roastText']) &&
+             data.carModel is string &&
+             data.roastText is string;
+    }
+
+    // Stats rules
+    match /stats/global {
+      allow read: if true;
+      allow create: if true; 
+      allow update: if isValidStatsUpdate();
+    }
+
+    // User rules
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data);
+    }
+
+    // Roast rules
+    match /roasts/{roastId} {
+      allow read: if true;
+      allow create: if isValidRoast(request.resource.data);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'dislikes']);
+    }
+  }
+}
